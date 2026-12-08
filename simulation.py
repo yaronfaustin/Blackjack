@@ -4,6 +4,7 @@ import matplotlib.pyplot as plt
 import csv
 import numpy as np
 import random
+import os
 
 from datetime import datetime
 
@@ -44,6 +45,7 @@ def simulate_blackjack_till_broke(player_balance, bet_strategy, strategy, max, n
         print(f"Simulating {strategy.__name__} strategy for {nreps} repetitions, with a maximum of {max} rounds per repetition.")
 
     final_balances = [0] * nreps
+    trajectories = []
 
     for i in range(nreps):
         
@@ -58,26 +60,42 @@ def simulate_blackjack_till_broke(player_balance, bet_strategy, strategy, max, n
         )
 
         final_balances[i] = final_balance
-
         if show_trajectories:
-            plt.plot(balance_tracker)
+            trajectories.append(balance_tracker)
 
     if show_trajectories:
+        # Create results folder if it doesn't exist
+        os.makedirs("results", exist_ok=True)
+
+        # Create a descriptive filename
+        strategy_name = strategy.__name__.replace("_", "-")
+        rules = f"{num_decks}deck_{'H17' if hit_on_soft_17 else 'S17'}"
+
         # Plot all the trajectories
+        plt.figure()
+        for i in range(nreps):
+            plt.plot(trajectories[i])
+
         plt.xlabel("Number of games")
         plt.ylabel("Balance ($)")
-        plt.title("Blackjack Balance Over Time")
+        plt.title(f"Blackjack Balance Over Time - {strategy_name}")
+        plt.savefig(f"results/bankroll_trajectories_{strategy_name}_{rules}.png",
+                    bbox_inches="tight")
         plt.show()
+        plt.close()
 
-
-        # Plot histogram of the final balances
+        # Plot the distribution of final balances
+        plt.figure()
         plt.hist(final_balances, bins=20, edgecolor="black")
 
-        plt.xlabel("Final balance ($)")
+        plt.xlabel("Final Balance ($)")
         plt.ylabel("Frequency")
-        plt.title("Distribution of Final Blackjack Balances")
+        plt.title(f"Distribution of Final Balances - {strategy_name}")
 
+        plt.savefig(f"results/bankroll_histogram_{strategy_name}_{rules}.png",
+                    bbox_inches="tight")
         plt.show()
+        plt.close()
 
     # print("===================================")
 
