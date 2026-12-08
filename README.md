@@ -92,24 +92,6 @@ The following table compares the expected values of the remaining strategies acr
 
 Basic strategy consistently outperforms the simpler playing approaches. Random play performs particularly poorly, while always standing also produces substantial expected losses.
 
-### External validation: Wizard of Odds
-
-To assess the accuracy of the simulator, the estimated expected values for basic strategy were compared against reference values from the [Wizard of Odds Blackjack Calculator](https://wizardofodds.com/games/blackjack/calculator/).
-
-| Decks | Dealer rule | Simulated EV | Wizard of Odds EV | 95% confidence interval |
-|---:|---|---:|---:|---:|
-| 1 | H17 | −0.1275% | −0.0465% | [−0.2294%, −0.0256%] |
-| 1 | S17 | +0.1439% | +0.1442% | [+0.0421%, +0.2458%] |
-| 6 | H17 | −0.5535% | −0.6187% | [−0.6552%, −0.4517%] |
-| 6 | S17 | −0.4748% | −0.4062% | [−0.5760%, −0.3737%] |
-
-**All four external reference values fall within the corresponding 95% confidence intervals** produced by the Monte Carlo simulations.
-
-This provides encouraging evidence that the simulator produces expected-value estimates consistent with an independent blackjack calculator. The agreement is particularly close for the one-deck S17 configuration.
-
-The comparison should nevertheless be interpreted in light of possible differences in modelling assumptions, including deck handling and the precise basic strategy rules used. Agreement within the confidence intervals does not establish that every aspect of the game engine or strategy implementation is correct, but it provides a useful external validation check.
-
-
 ### The contribution of doubling and splitting
 
 The restricted strategy simulations also allow the contribution of doubling and splitting to be investigated.
@@ -126,6 +108,23 @@ The table below shows the reduction in expected value when each action is disabl
 Both actions improve expected performance under the simulated rules. Doubling has a particularly substantial contribution, while splitting also provides a consistent improvement.
 
 These estimates compare the full basic strategy with versions in which one action is unavailable. They therefore measure the contribution of retaining that action within the implemented strategy, rather than the value of an isolated individual decision.
+
+### External validation: Wizard of Odds
+
+To assess the accuracy of the simulator, the estimated expected values for basic strategy were compared against reference values from the [Wizard of Odds Blackjack Calculator](https://wizardofodds.com/games/blackjack/calculator/).
+
+| Decks | Dealer rule | Simulated EV | Wizard of Odds EV | 95% confidence interval |
+|---:|---|---:|---:|---:|
+| 1 | H17 | −0.1275% | −0.0465% | [−0.2294%, −0.0256%] |
+| 1 | S17 | +0.1439% | +0.1442% | [+0.0421%, +0.2458%] |
+| 6 | H17 | −0.5535% | −0.6187% | [−0.6552%, −0.4517%] |
+| 6 | S17 | −0.4748% | −0.4062% | [−0.5760%, −0.3737%] |
+
+**All four external reference values fall within the corresponding 95% confidence intervals** produced by the Monte Carlo simulations.
+
+This provides encouraging evidence that the simulator produces expected-value estimates consistent with an independent blackjack calculator. The agreement is particularly close for the one-deck S17 configuration.
+
+The comparison should nevertheless be interpreted in light of possible differences in modelling assumptions, including deck handling and the precise basic strategy rules used. Agreement within the confidence intervals does not establish that every aspect of the game engine or strategy implementation is correct, but it provides a useful external validation check.
 
 ## Bankroll simulations
 
