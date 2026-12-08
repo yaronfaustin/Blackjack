@@ -264,7 +264,8 @@ Potential extensions include:
 - Modelling a continuous multi-hand shoe with card depletion.
 - Implementing card counting and investigating its effect on expected value.
 - Expanding the game rules and strategy tables.
-- Adding more formal automated unit tests.
+- Implementing card-counting or balance-dependent strategies.
+- Derive the optimal strategies for each rule set using simulations.
 - Exploring alternative betting strategies and bankroll management approaches.
 - Using pandas to analyse and visualise the simulation results in greater detail.
 
